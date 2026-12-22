@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>چت ناشناس ایگو | AIgo Anonymous Chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Lalezar&family=Marhey:wght@700&family=Lemonada:wght@700&family=Rakkas&family=Reem+Kufi+Fun:wght@700&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--a:#b6ff3b;--b:#8b5cf6;--bg:#07040f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,tahoma,sans-serif;background:var(--bg);color:#f4f1ff;min-height:100vh;overflow-x:hidden;line-height:1.9;transition:background .5s}
+#fx{position:fixed;inset:0;z-index:-1}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{font-family:Orbitron;color:var(--a);text-shadow:0 0 14px var(--a);direction:ltr}
+main{max-width:520px;margin:auto;padding:0 16px 30px}
+h1{text-align:center;font-family:Lalezar;font-size:2.5rem;line-height:1.35}
+.grad{background:linear-gradient(90deg,var(--a),#fff,var(--b),var(--a));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:g 4s linear infinite}
+@keyframes g{to{background-position:-300%}}
+h1 span{display:inline-block}
+.fa{animation:fl 3s ease-in-out infinite}
+.en{font-family:Orbitron;font-size:1.05rem;direction:ltr;letter-spacing:2px;animation:fl 3s .6s ease-in-out infinite,g 4s linear infinite}
+@keyframes fl{50%{transform:translateY(-7px)}}
+.bot{display:block;margin:4px auto;width:190px;animation:fl 4s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--b))}
+.eye{animation:blink 3.5s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{93%,97%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.card{background:#ffffff0f;border:1px solid #ffffff24;border-radius:20px;padding:16px;margin:14px 0;backdrop-filter:blur(10px);animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.97)}}
+h2{font-family:Lalezar;font-size:1.45rem;color:var(--a)}
+input,textarea,select{width:100%;font:inherit;background:#0006;color:#fff;border:1px solid #ffffff30;border-radius:12px;padding:10px 12px;margin:6px 0}
+input[type=checkbox]{width:auto;margin-inline-end:8px}
+textarea{min-height:110px;resize:vertical}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:9px 16px;cursor:pointer;background:linear-gradient(120deg,var(--a),var(--b));color:#0b0614;margin:4px 0}
+button.s{background:#ffffff18;color:#fff;font-weight:400;font-size:.88rem;padding:6px 12px}
+.w{width:100%}
+.note{font-size:.85rem;opacity:.8}
+.warn{border:2px solid #ffb020;background:#ffb02018;border-radius:14px;padding:10px;margin:8px 0}
+.msg p{white-space:pre-wrap;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.th{width:44px;height:44px;border-radius:50%;border:3px solid #fff3;position:relative;padding:0}
+.th.on{border-color:#fff}
+.lock::after{content:'👑';position:absolute;top:-8px;right:-4px;font-size:15px}
+table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #fff2}
+/* ظاهر پلاس */
+.vip{position:relative;border:2px solid transparent;background:linear-gradient(#120a24ee,#120a24ee) padding-box,conic-gradient(from var(--r),#ffd76a,var(--b),#4ff,var(--a),#ffd76a) border-box;animation:in .5s both,spin 4s linear infinite;box-shadow:0 0 34px #ffd76a44}
+@property --r{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--r:360deg}}
+.vname{font-size:1.9rem;background:linear-gradient(90deg,#ffd76a,#fff6cf,#c084fc,#ffd76a);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:g 3s linear infinite}
+.badge{display:inline-flex;align-items:center;gap:4px;direction:ltr;font:900 .7rem Orbitron;color:#1a1000;background:linear-gradient(110deg,#ffd76a 30%,#fff 50%,#ffb300 70%);background-size:250%;border-radius:99px;padding:3px 10px;vertical-align:middle;animation:g 2s linear infinite,pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 18px 4px #ffd76a}}
+.badge i{font-style:normal;display:inline-block;animation:flip 2.4s linear infinite}
+@keyframes flip{to{transform:rotateY(360deg)}}
+/* منو */
+#menu{position:fixed;top:0;bottom:0;right:0;width:250px;background:#0d0820f5;z-index:9;padding:20px;transform:translateX(105%);transition:.3s;border-left:1px solid var(--a)}
+#menu.on{transform:none}
+#menu a{display:block;color:#fff;text-decoration:none;padding:12px 0;border-bottom:1px solid #fff2}
+footer{overflow:hidden;direction:ltr;border-top:1px solid #ffffff24;padding:14px 0;background:#0007}
+.mq{display:inline-block;white-space:nowrap;padding-left:100%;animation:mq 12s linear infinite;font:900 1.3rem Orbitron}
+@keyframes mq{to{transform:translateX(-100%)}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#111;border-radius:12px;padding:8px 16px;z-index:20;display:none;width:max-content;max-width:90%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.mq{animation:mq 20s linear infinite!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<header><span class="logo">AIgo 🎭</span><button class="s" id="mb" aria-label="منو">☰</button></header>
+<nav id="menu">
+  <button class="s" id="mx">✕ بستن</button>
+  <a href="#home">🏠 خانه</a><a href="#inbox">📥 صندوق پیام</a><a href="#plus">👑 نسخه پلاس</a><a href="#settings">⚙️ تنظیمات</a>
+  <a href="https://t.me/Artor_a" target="_blank" rel="noopener">✉️ ارتباط با سازنده<br><span dir="ltr">@Artor_a</span></a>
+</nav>
+<main>
+  <h1><span class="grad fa">چت ناشناس ایگو</span><br><span class="grad en">AIgo Anonymous Chat</span></h1>
+  <svg class="bot" viewBox="0 0 200 180" aria-label="ربات نقابدار ایگو">
+    <line x1="100" y1="34" x2="100" y2="14" stroke="var(--a)" stroke-width="4"/><circle class="eye" cx="100" cy="12" r="7" fill="var(--a)"/>
+    <rect x="40" y="34" width="120" height="104" rx="38" fill="#1c1236" stroke="var(--b)" stroke-width="4"/>
+    <rect x="22" y="68" width="14" height="36" rx="7" fill="var(--b)"/><rect x="164" y="68" width="14" height="36" rx="7" fill="var(--b)"/>
+    <path d="M48 68 Q70 52 100 68 Q130 52 152 68 Q150 104 124 101 Q108 98 100 86 Q92 98 76 101 Q50 104 48 68Z" fill="#05020a" stroke="var(--a)" stroke-width="3"/>
+    <ellipse class="eye" cx="74" cy="78" rx="11" ry="8" fill="var(--a)"/><ellipse class="eye" cx="126" cy="78" rx="11" ry="8" fill="var(--a)"/>
+    <path d="M78 116 Q100 128 122 116" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="66" y="146" width="68" height="26" rx="13" fill="var(--b)"/><text x="100" y="165" text-anchor="middle" font-size="16" fill="#fff">· · ·</text>
+  </svg>
+  <div id="app"></div>
+</main>
+<footer><span class="mq"><span class="grad">✦ Site Creator &amp; Manager: Alireza ✦ Designed by Alireza ✦</span></span></footer>
+<div id="toast"></div>
+<script>
+// بعد از ساخت Worker، آدرسش را اینجا بگذار (بدون / آخر). تا خالی باشد سایت در حالت آزمایشی است.
+const API = '';
+const DEMO = !API;
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let token = store.get('aigo_t'), me = null, seen = null;
+
+const THEMES = [['#b6ff3b','#8b5cf6','#07040f'],['#38e8ff','#3b6cff','#030a18'],['#ff5fa2','#a855f7','#12040e']];
+for (let i=0;i<21;i++){const h=(i*47+10)%360; THEMES.push([`hsl(${h} 100% 66%)`,`hsl(${(h+110)%360} 90% 62%)`,`hsl(${(h+230)%360} 55% 6%)`]);}
+const ICONS = ['🎭','💬','👻','🤫','✨','❓','🌙','💌','⚡','🔮','🦋','🔥'];
+const FONTS = ['Vazirmatn','Lalezar','Marhey','Lemonada','Rakkas','Reem Kufi Fun'];
+let cur = 0;
+function theme(n){cur=n; const t=THEMES[n]||THEMES[0], r=document.documentElement.style; r.setProperty('--a',t[0]); r.setProperty('--b',t[1]); r.setProperty('--bg',t[2]);}
+
+/* پس‌زمینه متحرک: نقاب‌ها و حباب‌های ناشناس */
+(()=>{const c=$('#fx'),x=c.getContext('2d');let P=[];
+ const size=()=>{c.width=innerWidth;c.height=innerHeight;P=Array.from({length:34},()=>({x:Math.random()*c.width,y:Math.random()*c.height,v:.2+Math.random()*.7,s:12+Math.random()*24,k:Math.random()*9}))};
+ size();addEventListener('resize',size);
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ (function f(t=0){x.clearRect(0,0,c.width,c.height);const col=getComputedStyle(document.documentElement).getPropertyValue('--a');
+  P.forEach((p,i)=>{p.y-=p.v;if(p.y<-40){p.y=c.height+40;p.x=Math.random()*c.width}
+   const px=p.x+Math.sin(t/900+p.k)*22;x.globalAlpha=.3;x.font=p.s+'px serif';
+   x.fillText(ICONS[cur>2&&i%2?cur%ICONS.length:i%5],px,p.y);
+   if(i%4==0){const q=P[(i+4)%P.length];x.globalAlpha=.15;x.strokeStyle=col;x.beginPath();x.moveTo(px,p.y);x.lineTo(q.x,q.y);x.stroke()}});
+  if(!still)requestAnimationFrame(f)})();
+})();
+
+/* صدا */
+let ac;
+addEventListener('pointerdown',()=>{try{ac||=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}});
+function chime(){if(!ac)return;[523,784,1047,1568,1319].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type=i%2?'triangle':'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.03,t+.2);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',3200)}
+
+/* حالت آزمایشی: همه‌چیز فقط روی همین گوشی */
+function demo(a,b){
+  const db=store.get('aigo_demo')||{users:{},msgs:[],used:false};
+  const save=()=>store.set('aigo_demo',db), no=m=>{throw new Error(m)};
+  const prof=x=>{const plus=x.until>Date.now();return{u:x.u,name:x.name,plus,until:x.until,open:x.open,filter:x.filter,face:plus&&x.face,theme:plus||x.theme<3?x.theme:0,font:plus?x.font:0}};
+  let out={ok:true};
+  if(a==='register'||a==='login'){const u=String(b.u).toLowerCase().trim();
+    if(!/^[a-z0-9_]{3,20}$/.test(u))no('آیدی باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشه');
+    if(String(b.p).length<6)no('رمز حداقل ۶ کاراکتر');
+    if(a==='register'){if(db.users[u])no('این آیدی گرفته شده');db.users[u]={u,name:b.name||u,p:b.p,until:0,open:true,filter:true,face:false,theme:0,font:0}}
+    else if(!db.users[u]||db.users[u].p!==b.p)no('آیدی یا رمز اشتباهه');
+    save();return{token:u,me:prof(db.users[u])}}
+  if(a==='public'){if(!db.users[b.u])no('در حالت آزمایشی، لینک فقط روی همین گوشی کار می‌کنه');return prof(db.users[b.u])}
+  if(a==='send'){const P=prof(db.users[b.u]);if(!P.open)no('صاحب لینک فعلاً پیام نمی‌گیره');if(!String(b.body).trim())no('پیامت خالیه');
+    if(P.face){if(!b.consent)no('باید تأیید کنی');if(!b.face.name||!b.face.city)no('اسم و شهر رو بنویس');if(!(b.face.age>=18))no('حالت رو‌در‌رو فقط برای ۱۸ سال به بالاست')}
+    db.msgs.unshift({id:String(Date.now()),u:b.u,body:String(b.body).trim().slice(0,500),t:Date.now(),face:P.face?b.face:null});save();return out}
+  const x=db.users[token];if(!x){token=null;no('دوباره وارد شو')}
+  if(a==='me')return prof(x);
+  if(a==='inbox')return{me:prof(x),msgs:db.msgs.filter(m=>m.u===x.u).map(m=>({...m,face:prof(x).plus?m.face:null}))};
+  if(a==='settings'){if((b.theme>2||b.font>0||b.face)&&!prof(x).plus)no('مخصوص پلاسه 👑');Object.assign(x,b);out=prof(x)}
+  if(a==='redeem'){if(String(b.code).trim().toUpperCase()!=='PECH-PLUS-TEST-7K9Q'||db.used)no('کد اشتباه یا استفاده‌شده');db.used=true;x.until=Date.now()+30*864e5;out=prof(x)}
+  if(a==='reply')db.msgs.find(m=>m.id===b.id).reply=b.reply;
+  if(a==='delete'||a==='block')db.msgs=db.msgs.filter(m=>m.id!==b.id);
+  save();return out;
+}
+async function api(a,b={}){
+  if(DEMO)return demo(a,b);
+  let r;
+  try{r=await fetch(API+'/api/'+a,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(b)})}
+  catch{throw new Error('به سرور وصل نشدم؛ اینترنت یا فیلترشکن رو چک کن')}
+  const j=await r.json().catch(()=>({error:'پاسخ سرور نامعتبره'}));
+  if(!r.ok){if(r.status===401){token=null;store.set('aigo_t',null)}throw new Error(j.error)}
+  return j;
+}
+const run = f => async e => {try{await f(e)}catch(err){toast(err.message)}};
+const on = (s,f) => {const el=$(s); if(el) el.onclick=run(f)};
+const badge = '<span class="badge"><i>💎</i>PLUS<i>👑</i></span>';
+const nameTag = p => p.plus ? `<span class="vname" style="font-family:'${FONTS[p.font]||FONTS[0]}'">${esc(p.name)}</span> ${badge}` : `<b>${esc(p.name)}</b>`;
+const linkOf = u => location.origin+location.pathname+'?u='+u;
+const card = (h,cls='') => `<div class="card ${cls}">${h}</div>`;
+const demoNote = () => DEMO ? card('🧪 <b>حالت آزمایشی:</b> سرور هنوز وصل نیست. پیام‌ها فقط روی همین گوشی می‌مونن و اعلان وقتِ بسته بودن سایت کار نمی‌کنه.','note') : '';
+
+/* صفحه فرستنده */
+async function sendPage(u){
+  const p=await api('public',{u}); theme(p.theme);
+  $('#app').innerHTML = demoNote()+card(`<div style="text-align:center">به ${nameTag(p)}<br>ناشناس پیام بده 🤫</div>`,p.plus?'vip':'')+
+   (!p.open?card('فعلاً دریافت پیام خاموشه 🔕'):card(`
+   ${p.face?`<div class="warn">⚠️ <b>این لینک «رو‌در‌رو»ست؛ پیامت ناشناس نیست.</b><br>اسم، سن و شهری که می‌نویسی به صاحب لینک نشون داده می‌شه.</div>
+   <input id="fn" placeholder="اسمت" maxlength="30"><input id="fa" type="number" placeholder="سنت (۱۸ به بالا)"><input id="fc" placeholder="شهرت" maxlength="30">
+   <label><input type="checkbox" id="ok">می‌دونم مشخصاتم دیده می‌شه و موافقم</label>`:''}
+   <textarea id="body" maxlength="500" placeholder="هر چی دلت می‌خواد بگو… (محترمانه 😉)"></textarea>
+   <button class="w" id="send">🚀 ارسال ${p.face?'با مشخصات':'ناشناس'}</button>`))+
+   card('<button class="w" id="mine">🎁 لینک ناشناس خودتو بساز</button>');
+  on('#mine',()=>{history.replaceState(null,'',location.pathname);location.hash='home';render()});
+  on('#send',async()=>{
+    const d={u,body:$('#body').value};
+    if(p.face){if(!$('#ok').checked)throw new Error('اول تیک موافقت رو بزن');d.consent=true;d.face={name:$('#fn').value.trim(),age:+$('#fa').value,city:$('#fc').value.trim()}}
+    await api('send',d);$('#body').value='';chime();toast('پیامت رسید ✅');
+  });
+}
+function home(){
+  if(!me) return `${card(`<h2>لینک ناشناس خودتو بگیر</h2><p>بذار تو بیو یا چنلت، بقیه ناشناس بهت پیام می‌دن.</p>
+   <input id="u" placeholder="آیدی انگلیسی (مثلاً ali_77)" dir="ltr" autocomplete="username"><input id="n" placeholder="اسم نمایشی (فقط برای ثبت‌نام)" maxlength="30"><input id="p" type="password" placeholder="رمز (حداقل ۶ کاراکتر)" autocomplete="current-password">
+   <button class="w" id="reg">✨ ساخت لینک</button><button class="s w" id="log">قبلاً ساختم؛ ورود</button><p class="note">رمزت رو یادداشت کن؛ بازیابی رمز نداریم.</p>`)}`;
+  return card(`<div>سلام ${nameTag(me)}</div><input readonly dir="ltr" value="${esc(linkOf(me.u))}"><button id="copy">📋 کپی لینک</button> <button class="s" id="share">اشتراک‌گذاری</button>`,me.plus?'vip':'')+
+   card(`<h2>🔔 اعلان پیام</h2><p class="note">اگه اجازهٔ اعلان ندی، خبر پیام ناشناس برات نمیاد (پیام‌ها تو صندوقت می‌مونن). صدای مخصوص ایگو وقتی سایت بازه پخش می‌شه. تو آیفون اول سایت رو به صفحهٔ اصلی اضافه کن.</p><button id="notif">روشن کردن اعلان</button> <button class="s" id="test">🔊 تست صدا</button>`);
+}
+async function inbox(){
+  if(!me) return card('اول تو صفحهٔ خانه وارد شو 🙂');
+  const r=await api('inbox'); me=r.me;
+  seen=r.msgs[0]?.t||0;
+  return `<h2>📥 ${r.msgs.length} پیام</h2>`+(r.msgs.length?r.msgs.map(m=>card(`<p>${esc(m.body)}</p>
+   ${m.face?`<div class="warn">👤 ${esc(m.face.name)} · ${esc(m.face.age)} ساله · 📍 ${esc(m.face.city)}<br><span class="note">خودِ فرستنده وارد کرده</span></div>`:''}
+   ${m.reply?`<p class="note">↩️ ${esc(m.reply)}</p>`:''}<div class="note">${new Date(m.t).toLocaleString('fa-IR')}</div>
+   <div data-id="${esc(m.id)}"><button class="s" data-a="reply">پاسخ</button> <button class="s" data-a="story">عکس استوری</button> <button class="s" data-a="delete">حذف</button> <button class="s" data-a="block">مسدود</button> <button class="s" data-a="report">گزارش</button></div>`,'msg'+(me.plus?' vip':''))).join(''):card('هنوز پیامی نیومده. لینکتو پخش کن! 🚀'));
+}
+function plusPage(){
+  return card(`<h2>👑 نسخه پلاس ${badge}</h2><ul style="padding-inline-start:20px"><li>حالت رو‌در‌رو (با رضایت فرستنده)</li><li>۲۱ تم متحرک اضافه</li><li>نشان الماسی و اسم طلایی متحرک</li><li>فونت‌های خاص و عکس استوری ویژه</li></ul>
+   <table><tr><th>مدت</th><th>قیمت (تومان)</th></tr><tr><td>۱ ماهه</td><td>۵۹٬۰۰۰</td></tr><tr><td>۳ ماهه</td><td>۱۴۹٬۰۰۰</td></tr><tr><td>۶ ماهه</td><td>۲۶۹٬۰۰۰</td></tr></table>
+   <a href="https://t.me/Artor_a" target="_blank" rel="noopener"><button class="w">💳 خرید از طریق تلگرام</button></a>`,'vip')+
+   card(me?`<h2>🔑 کد فعال‌سازی</h2>${me.plus?`<p>پلاس فعاله تا ${new Date(me.until).toLocaleDateString('fa-IR')} ✅</p>`:''}<input id="code" dir="ltr" placeholder="AIGO-XXXXXXXX"><button class="w" id="redeem">فعال‌سازی</button>`:'برای فعال‌سازی اول وارد شو.');
+}
+function settings(){
+  if(!me) return card('اول وارد شو 🙂');
+  const sw=(k,l)=>`<label style="display:block"><input type="checkbox" data-k="${k}" ${me[k]?'checked':''}>${l}</label>`;
+  return card(`<h2>⚙️ تنظیمات</h2><input id="nm" value="${esc(me.name)}" maxlength="30"><button class="s" id="savename">ذخیره اسم</button>
+   ${sw('open','دریافت پیام روشن باشه')}${sw('filter','فیلتر فحش')}${sw('face',`حالت رو‌در‌رو 👑 (فرستنده قبل از ارسال می‌بینه)`)}`)+
+   card(`<h2>🎨 تم‌ها</h2><div class="chips">${THEMES.map((t,i)=>`<button class="th ${i===me.theme?'on':''} ${i>2&&!me.plus?'lock':''}" data-th="${i}" style="background:linear-gradient(135deg,${t[0]},${t[1]})" aria-label="تم ${i+1}"></button>`).join('')}</div>`)+
+   card(`<h2>🔤 فونت اسم</h2><div class="chips">${FONTS.map((f,i)=>`<button class="s" data-font="${i}" style="font-family:'${f}'">ایگو ${i&&!me.plus?'👑':''}${i===me.font?' ✓':''}</button>`).join('')}</div>`)+
+   card('<button class="s w" id="out">خروج از حساب</button>');
+}
+function story(m){
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),t=THEMES[me.theme];
+  const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,t[2]);g.addColorStop(1,t[1]);x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  x.font='70px serif';x.globalAlpha=.35;for(let i=0;i<40;i++)x.fillText(ICONS[i%ICONS.length],(i*277)%1040,(i*431)%1900+40);x.globalAlpha=1;
+  x.direction='rtl';x.textAlign='center';
+  const wrap=(s,y,size,color)=>{x.font=`700 ${size}px '${FONTS[me.font]}',Vazirmatn`;x.fillStyle=color;let line='';
+    for(const w of s.split(/\s+/).flatMap(w=>w.match(/.{1,22}/gu)||[])){if(x.measureText(line+' '+w).width>840&&line){x.fillText(line,540,y);y+=size*1.6;line=w;if(y>1650)return y}else line+=(line?' ':'')+w}
+    x.fillText(line,540,y);return y+size*2};
+  wrap('🎭 پیام ناشناس',300,70,me.plus?'#ffd76a':'#fff');
+  const len=m.body.length+(m.reply||'').length, s=len>400?36:len>200?44:56;
+  let y=wrap(m.body,520,s,'#fff'); if(m.reply) wrap(m.reply,y+40,s,t[0]);
+  if(me.plus){x.strokeStyle='#ffd76a';x.lineWidth=16;x.strokeRect(40,40,1000,1840)}
+  wrap('چت ناشناس ایگو · AIgo',1800,46,'#fff');
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='aigo-story.png';a.click();
+}
+async function notify(){
+  if(!('Notification' in window)) throw new Error('این مرورگر اعلان رو پشتیبانی نمی‌کنه');
+  if(await Notification.requestPermission()!=='granted') throw new Error('اجازه ندادی؛ اعلانی نمیاد');
+  chime();
+  if(DEMO) return toast('اجازه داده شد. اعلان واقعی بعد از وصل شدن سرور کار می‌کنه');
+  await navigator.serviceWorker.register('sw.js'); const reg=await navigator.serviceWorker.ready;
+  const {pub}=await api('vapid');
+  const key=Uint8Array.from(atob(pub.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const old=await reg.pushManager.getSubscription(); if(old) await old.unsubscribe();
+  const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+  await api('subscribe',{endpoint:s.endpoint}); toast('اعلان روشن شد 🔔');
+}
+function admin(){
+  $('#app').innerHTML=card(`<h2>🛠 پنل مدیریت</h2><input id="k" type="password" placeholder="رمز مدیریت"><select id="mo"><option value="1">۱ ماهه</option><option value="3">۳ ماهه</option><option value="6">۶ ماهه</option></select><button id="new">ساخت کد</button> <button class="s" id="list">لیست کدها</button><div id="res"></div>`);
+  const key=()=>$('#k').value;
+  if(DEMO) return toast('پنل مدیریت بعد از وصل شدن سرور کار می‌کنه');
+  const list=async()=>{const r=await api('admin/list',{key:key()});
+    $('#res').innerHTML=r.codes.map(c=>`<p dir="ltr">${esc(c.code)} · ${c.months}m · ${c.disabled?'⛔':c.used_by?'✔ '+esc(c.used_by):'free'} ${c.disabled?'':`<button class="s" data-off="${esc(c.code)}">⛔</button>`}</p>`).join('')+'<h2>گزارش‌ها</h2>'+r.reports.map(x=>`<p>${esc(x.u)}: ${esc(x.body)}</p>`).join('');
+    document.querySelectorAll('[data-off]').forEach(b=>b.onclick=run(async()=>{await api('admin/off',{key:key(),code:b.dataset.off});await list()}))};
+  on('#new',async()=>{const r=await api('admin/new',{key:key(),months:$('#mo').value});await list();$('#res').insertAdjacentHTML('afterbegin',`<input readonly dir="ltr" value="${esc(r.code)}">`)});
+  on('#list',list);
+}
+async function render(){
+  $('#menu').classList.remove('on');
+  const u=new URLSearchParams(location.search).get('u');
+  try{
+    if(u) return await sendPage(u.toLowerCase());
+    const page=location.hash.slice(1)||'home';
+    if(page==='admin') return admin();
+    if(token&&!me) me=await api('me');
+    theme(me?me.theme:0);
+    const html=page==='inbox'?await inbox():page==='plus'?plusPage():page==='settings'?settings():home();
+    $('#app').innerHTML=demoNote()+html; bind();
+  }catch(e){toast(e.message);$('#app').innerHTML=card(esc(e.message))}
+}
+function bind(){
+  const enter=a=>async()=>{const r=await api(a,{u:$('#u').value,p:$('#p').value,name:$('#n').value.trim()});token=r.token;me=r.me;seen=null;store.set('aigo_t',token);await render()};
+  on('#reg',enter('register'));on('#log',enter('login'));
+  on('#copy',async()=>{await navigator.clipboard.writeText(linkOf(me.u));toast('کپی شد ✅')});
+  on('#share',async()=>{if(navigator.share)await navigator.share({text:'بهم ناشناس پیام بده 🎭',url:linkOf(me.u)}).catch(()=>{});else toast('لینک رو کپی کن')});
+  on('#notif',notify);on('#test',chime);
+  on('#redeem',async()=>{me=await api('redeem',{code:$('#code').value});chime();toast('پلاس فعال شد 👑');await render()});
+  const set=async d=>{me=await api('settings',d);await render()};
+  on('#savename',()=>set({name:$('#nm').value.trim()||me.name}));
+  on('#out',async()=>{let endpoint;try{const s=await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();endpoint=s?.endpoint}catch{}
+    if(!DEMO)await api('logout',{endpoint});token=me=seen=null;store.set('aigo_t',null);location.hash='home';await render()});
+  document.querySelectorAll('[data-k]').forEach(c=>c.onchange=run(async()=>{try{await set({[c.dataset.k]:c.checked})}catch(e){c.checked=!c.checked;throw e}}));
+  document.querySelectorAll('[data-th]').forEach(b=>b.onclick=run(()=>set({theme:+b.dataset.th})));
+  document.querySelectorAll('[data-font]').forEach(b=>b.onclick=run(()=>set({font:+b.dataset.font})));
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=run(async()=>{
+    const id=b.parentElement.dataset.id,a=b.dataset.a;
+    if(a==='story'){const r=await api('inbox');return story(r.msgs.find(m=>m.id===id))}
+    if(a==='reply'){const reply=prompt('جوابت (روی عکس استوری میاد):');if(!reply)return;await api('reply',{id,reply})}
+    else{if((a==='delete'||a==='block')&&!confirm('مطمئنی؟'))return;await api(a,{id})}
+    toast('انجام شد');if(a!=='report')await render();
+  }));
+}
+/* پیام تازه وقتی سایت بازه */
+setInterval(async()=>{
+  if(!token||new URLSearchParams(location.search).get('u'))return;
+  try{const r=await api('inbox'),t=r.msgs[0]?.t||0;
+    if(seen!==null&&t>seen){chime();toast('🎭 پیام ناشناس جدید!');if(location.hash==='#inbox')render()}
+    seen=t}catch{}
+},12000);
+$('#mb').onclick=()=>$('#menu').classList.add('on');
+$('#mx').onclick=()=>$('#menu').classList.remove('on');
+addEventListener('hashchange',()=>{history.replaceState(null,'',location.pathname+location.hash);render()});
+render();
+</script>
+</body>
+</html>

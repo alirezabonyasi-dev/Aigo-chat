@@ -84,7 +84,7 @@ footer{overflow:hidden;direction:ltr;border-top:1px solid #ffffff24;padding:14px
 <div id="toast"></div>
 <script>
 // بعد از ساخت Worker، آدرسش را اینجا بگذار (بدون / آخر). تا خالی باشد سایت در حالت آزمایشی است.
-const API = '';
+const API = 'https://aigo-chat.alirezabonyasi.workers.dev';
 const DEMO = !API;
 const $ = s => document.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

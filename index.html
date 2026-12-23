@@ -385,11 +385,11 @@ function authPage(){
 }
 let listSig='',listHtml='';
 async function chatList(){
-  const r=await api('chats');me=r.me;
+  const r=await api('chats',{site:location.origin+location.pathname});me=r.me;
   const total=r.chats.reduce((s,c)=>s+c.unread,0);
   if(listSig&&total>+listSig){chime();toast('🎭 پیام ناشناس جدید!')}
   listSig=String(total);
-  return card(`<div class="big">${nameTag(me)}</div><button id="copy">📋 کپی لینک من</button> <button class="s" id="share">اشتراک</button> <button class="s" id="notif">🔔 اعلان (اختیاریه)</button>`,me.plus?'vip':'')+
+  return card(`<div class="big">${nameTag(me)}</div><button id="copy">📋 کپی لینک من</button> <button class="s" id="share">اشتراک</button> <button class="s" id="notif">🔔 اعلان (اختیاریه)</button> <button class="s" id="tgc">🤖 اتصال به تلگرام</button>`,me.plus?'vip':'')+
    (r.chats.length?r.chats.map(c=>`<a class="row" href="#c/${esc(c.id)}"><div class="av">🎭</div><div class="grow"><b>ناشناس ${c.num}</b>${c.face?` <span class="note">(${esc(c.face.name)})</span>`:''}<div class="one">${esc(c.preview)}</div></div><div class="note">${hhmm(c.last)}<br>${c.unread?`<span class="un">${c.unread}</span>`:''}</div></a>`).join('')
    :card('هنوز چتی نداری. لینکتو پخش کن! 🚀'));
 }
@@ -406,7 +406,7 @@ function settingsPage(){
   const sw=(k,l)=>`<label style="display:block"><input type="checkbox" data-k="${k}" ${me[k]?'checked':''}>${l}</label>`;
   const picks=(k,list,fmt)=>`<div class="chips">${list.map((x,i)=>`<button class="s pick ${me.style[k]===i?'on':''}" data-st="${k}" data-i="${i}" ${k==='font'||k==='mfont'?`style="font-family:'${x[0]}'"`:''}>${fmt(x,i)}</button>`).join('')}</div>`;
   return card(`<div class="big">${nameTag(me)}</div><input id="nm" value="${esc(me.name)}" maxlength="30"><button class="s" id="savename">ذخیره اسم</button>
-   ${sw('open','دریافت پیام روشن باشه')}${sw('filter','فیلتر فحش')}${sw('face','حالت رو‌در‌رو 👑')}<button class="s" id="notif">🔔 اعلان (اختیاریه)</button> <button class="s" id="test">🔊 تست صدا</button>`,me.plus?'vip':'')+
+   ${sw('open','دریافت پیام روشن باشه')}${sw('filter','فیلتر فحش')}${sw('face','حالت رو‌در‌رو 👑')}<button class="s" id="notif">🔔 اعلان (اختیاریه)</button> <button class="s" id="test">🔊 تست صدا</button> <button class="s" id="tgc">🤖 اتصال به تلگرام</button>`,me.plus?'vip':'')+
    card(`<h2>🎨 تم‌ها</h2><div class="thg">${THEMES.map((t,i)=>`<button class="thb ${i===me.theme?'on':''} ${i>=FREE&&!me.plus?'lock':''}" data-th="${i}" style="background:linear-gradient(135deg,${t[2]},${t[3]} 55%,${t[1]})">${t[0]}</button>`).join('')}</div>`)+
    card(`<h2>💠 نشان کنار اسم 👑</h2>${picks('badge',BADGES,x=>x)}<h2>🌈 رنگ اسم 👑</h2>${picks('color',COLORS,x=>x)}<h2>🔤 فونت اسم 👑</h2>${picks('font',FONTS,x=>x[1])}<h2>✍️ فونت پیام‌ها 👑</h2>${picks('mfont',FONTS,x=>x[1])}<h2>💬 حباب پیام 👑</h2>${picks('bubble',BUBBLES,x=>x)}`)+
    card('<button class="s w" id="out">خروج از حساب</button>');
@@ -475,7 +475,10 @@ function bind(){
   on('#reg',enter('register'));on('#log_',enter('login'));
   on('#copy',async()=>{await navigator.clipboard.writeText(linkOf(me.u));toast('کپی شد ✅')});
   on('#share',async()=>{if(navigator.share)await navigator.share({text:'بیا ناشناس باهام چت کن 🎭',url:linkOf(me.u)}).catch(()=>{});else{await navigator.clipboard.writeText(linkOf(me.u));toast('کپی شد ✅')}});
-  on('#notif',notify);on('#test',chime);
+  on('#notif',notify);
+  on('#tgc',async()=>{const r=await api('tglink',{site:location.origin+location.pathname});
+    $('#app').insertAdjacentHTML('afterbegin',card(`<p>برای وصل شدن دکمه رو بزن و تو ربات <b>Start</b> رو بزن (۱۰ دقیقه اعتبار داره):</p><a href="${esc(r.url)}" target="_blank" rel="noopener"><button class="w">🤖 باز کردن ربات</button></a>`));
+    listHtml='';scrollTo(0,0)});on('#test',chime);
   on('#start',async()=>{if(!$('#adult').checked)throw new Error('اول تیک ۱۸ سال و قوانین رو بزن');randomChat()});
   on('#redeem',async()=>{me=await api('redeem',{code:$('#code').value});chime();toast('پرمیوم فعال شد 👑');await render()});
   const set=async d=>{const y=scrollY;me=await api('settings',d);await render();scrollTo(0,y)};
@@ -488,7 +491,7 @@ function bind(){
 }
 /* تازه‌سازی لیست چت‌ها */
 setInterval(async()=>{
-  if(!me||C||document.hidden||new URLSearchParams(location.search).get('u')||!['','#home'].includes(location.hash))return;
+  if(!me||C||document.hidden||document.querySelector('#app a[href*="t.me/Aigo"]')||new URLSearchParams(location.search).get('u')||!['','#home'].includes(location.hash))return;
   const turn=drawn;
   try{const h=await chatList();if(turn===drawn&&!C&&h!==listHtml){listHtml=h;$('#app').innerHTML=h;bind()}}catch{}
 },7000);
